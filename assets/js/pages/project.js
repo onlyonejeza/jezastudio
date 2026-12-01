@@ -2,9 +2,9 @@
  * Project page: renders one project from data, based on ?p=<slug>.
  * Images are shown at their natural shape and never wider than their real pixels.
  */
-import { projects, findProject, categories } from "../data/projects.js";
-import { splitLines } from "../modules/reveal.js";
-import { renderFooter } from "../modules/chrome.js";
+import { projects, findProject, categories } from "../data/projects.js?v=202612012124";
+import { splitLines } from "../modules/reveal.js?v=202612012124";
+import { renderFooter } from "../modules/chrome.js?v=202612012124";
 
 const { gsap } = window;
 

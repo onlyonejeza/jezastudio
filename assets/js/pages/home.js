@@ -1,8 +1,8 @@
 /**
  * Home page interactions.
  */
-import { projects, pic } from "../data/projects.js";
-import { experience, testimonials } from "../data/site.js";
+import { projects, pic } from "../data/projects.js?v=202612012124";
+import { experience, testimonials } from "../data/site.js?v=202612012124";
 
 const { gsap, ScrollTrigger } = window;
 const mm = gsap.matchMedia();

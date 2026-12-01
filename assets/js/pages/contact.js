@@ -3,7 +3,7 @@
  * GitHub Pages has no server, so the form composes an email in the visitor's mail app.
  * To collect submissions instead, point it at a form service (Formspree, Basin) with fetch.
  */
-import { site, faqs } from "../data/site.js";
+import { site, faqs } from "../data/site.js?v=202612012124";
 
 const { gsap } = window;
 

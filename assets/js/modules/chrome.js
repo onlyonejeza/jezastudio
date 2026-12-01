@@ -5,7 +5,7 @@
  * - Footer
  * Rendering here keeps one source of truth for navigation and contact details.
  */
-import { site, nav } from "../data/site.js";
+import { site, nav } from "../data/site.js?v=202612012124";
 
 const SLATS_DESKTOP = 12;
 const SLATS_MOBILE = 6;
@@ -64,7 +64,7 @@ function menuHTML() {
     .map(
       (item, i) => `
       <li>
-        <a class="menu__link${item.page === page ? " is-current" : ""}" href="${item.href}" data-index="${i}" data-blurb="${item.blurb}">
+        <a class="menu__link${item.page === page ? " is-current" : ""}" href="${item.href}" data-index="${i}">
           <span class="menu__num">0${i + 1}</span>
           <span class="menu__text"><span>${item.label}</span></span>
         </a>
@@ -81,7 +81,6 @@ function menuHTML() {
       <ul class="menu__list">${items}</ul>
       <figure class="menu__eclipse" aria-hidden="true">
         ${markSVG("mark menu__mark")}
-        <figcaption class="menu__blurb" data-menu-blurb>${nav.find((n) => n.page === page)?.blurb || nav[0].blurb}</figcaption>
       </figure>
       <div class="menu__meta">
         <div>
@@ -167,7 +166,6 @@ function initMenu(lenis) {
   const nums = menu.querySelectorAll(".menu__num");
   const meta = menu.querySelectorAll(".menu__meta > div, .menu__eclipse");
   const mark = menu.querySelector(".menu__mark");
-  const blurb = menu.querySelector("[data-menu-blurb]");
   const { gsap } = window;
   let open = false;
 
@@ -203,11 +201,6 @@ function initMenu(lenis) {
   const setPhase = (link) => {
     const i = Number(link.dataset.index) || 0;
     gsap.to(ringParts, { x: PHASES[i] ?? 0, duration: 0.9, ease: "expo.out", overwrite: true });
-    if (blurb.textContent === link.dataset.blurb) return;
-    gsap.timeline()
-      .to(blurb, { yPercent: -60, opacity: 0, duration: 0.25, ease: "power2.in" })
-      .add(() => (blurb.textContent = link.dataset.blurb))
-      .fromTo(blurb, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
   };
   menu.querySelectorAll(".menu__link").forEach((link) => {
     link.addEventListener("mouseenter", () => setPhase(link));

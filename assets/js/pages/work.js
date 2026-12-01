@@ -1,7 +1,7 @@
 /**
  * Work page: project grid with animated filtering by category.
  */
-import { projects, categories } from "../data/projects.js";
+import { projects, categories } from "../data/projects.js?v=202612012124";
 
 const { gsap, ScrollTrigger } = window;
 
