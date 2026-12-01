@@ -5,7 +5,7 @@
  * - Footer
  * Rendering here keeps one source of truth for navigation and contact details.
  */
-import { site, nav } from "../data/site.js?v=202612012126";
+import { site, nav } from "../data/site.js?v=202612012132";
 
 const SLATS_DESKTOP = 12;
 const SLATS_MOBILE = 6;

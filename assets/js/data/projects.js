@@ -2,7 +2,7 @@
  * Portfolio data. Each entry powers the home list, the work grid and project.html?p=<slug>.
  * Images live in assets/img/work/<slug>/ (cover, 01, 02 … and m1, m2 for phone screenshots).
  */
-import { media } from "./media.js?v=202612012126";
+import { media } from "./media.js?v=202612012132";
 
 /** One image: src, srcset (800 / 1400 / full widths, as available) and its real size. */
 export function pic(slug, name) {

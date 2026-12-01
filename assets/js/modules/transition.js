@@ -4,7 +4,7 @@
  * - Between pages: louvre slats close over the page, the next page opens them again.
  * Returns a promise that resolves when the page is uncovered, so intros can start.
  */
-import { markSVG } from "./chrome.js?v=202612012126";
+import { markSVG } from "./chrome.js?v=202612012132";
 
 const html = document.documentElement;
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

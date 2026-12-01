@@ -1,7 +1,7 @@
 /**
  * About page: experience list from shared data. Everything else is static HTML.
  */
-import { experience } from "../data/site.js?v=202612012126";
+import { experience } from "../data/site.js?v=202612012132";
 
 export function setup() {
   const list = document.querySelector("[data-experience]");
