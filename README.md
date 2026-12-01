@@ -88,6 +88,15 @@ This writes `assets/img/work/vel/04.jpg` (plus `-md` and `-sm`) and refreshes `m
 - **Projects:** `assets/js/data/projects.js`. Add an entry with a `slug` matching a folder in `assets/img/work/`.
 - **CV:** replace `assets/files/Jeza-Ojeriakhi-CV.pdf`.
 
+## Publishing changes
+
+GitHub Pages tells browsers to keep files for 10 minutes, so after an update visitors can keep seeing old styles and scripts. To prevent this, every CSS file, script and module import carries a version stamp (`?v=…`). Before each commit, run:
+
+```bash
+scripts/version.sh   # stamps a new version on every reference
+git add -A && git commit -m "…" && git push
+```
+
 ## Run locally
 
 ```bash
