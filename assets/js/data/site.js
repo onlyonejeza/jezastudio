@@ -19,10 +19,10 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Home", href: "index.html", page: "home", image: "assets/img/work/vel/cover-md.jpg" },
-  { label: "About", href: "about.html", page: "about", image: "assets/img/work/ree-ai/cover-md.jpg" },
-  { label: "Work", href: "work.html", page: "work", image: "assets/img/work/capital-placement/cover-md.jpg" },
-  { label: "Contact", href: "contact.html", page: "contact", image: "assets/img/work/kuda/cover-md.jpg" },
+  { label: "Home", href: "index.html", page: "home", blurb: "Where it all starts" },
+  { label: "About", href: "about.html", page: "about", blurb: "The person behind the pixels" },
+  { label: "Work", href: "work.html", page: "work", blurb: "Fifteen projects, brand to browser" },
+  { label: "Contact", href: "contact.html", page: "contact", blurb: "Let's make something together" },
 ];
 
 export const experience = [

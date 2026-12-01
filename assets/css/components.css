@@ -151,7 +151,10 @@ button:hover .grooves i:nth-child(3) { transform: translateY(3px); }
 .menu__num { flex: none; min-width: 2.6rem; font-size: var(--fs-xs); letter-spacing: 0; opacity: 0.5; font-variant-numeric: tabular-nums; transform: translateY(-1.8em); }
 .menu__link:hover .menu__text > span, .menu__link:focus-visible .menu__text > span { transform: translateX(0.18em); font-family: var(--font-serif); font-style: italic; letter-spacing: -0.03em; }
 .menu__link.is-current .menu__num::after { content: " ●"; color: var(--accent); }
-.menu__preview { display: none; }
+/* The eclipse: the logo at large scale; each link sets a new phase */
+.menu__eclipse { display: none; }
+.menu__list { grid-column: 1; }
+.menu__meta { grid-column: 1; }
 .menu__meta {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;
   font-size: var(--fs-sm);
@@ -169,13 +172,19 @@ button:hover .grooves i:nth-child(3) { transform: translateY(3px); }
     padding-bottom: 5vh;
     column-gap: 5vw;
   }
-  .menu__preview {
-    display: block;
-    grid-row: 1 / span 2;
+  .menu__eclipse {
+    display: grid; gap: 2.5rem; justify-items: center;
+    grid-column: 2; grid-row: 1 / span 2;
     align-self: center;
-    height: min(72vh, 640px);
-    border-radius: 999px 999px var(--radius) var(--radius);
-    background: var(--dark-800);
+    color: var(--paper);
+  }
+  .menu__mark { width: min(34vw, 520px); }
+  .menu__mark .mark__disc circle { fill: var(--accent); }
+  .menu__mark .mark__ring { stroke: var(--sand); }
+  .menu__blurb {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: clamp(1.5rem, 1rem + 1.4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1;
+    color: var(--sand); text-align: center; min-height: 1.2em;
   }
   .menu__meta { grid-template-columns: repeat(3, auto); justify-content: start; gap: 3.5rem; }
 }

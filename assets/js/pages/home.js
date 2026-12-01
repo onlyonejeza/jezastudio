@@ -1,18 +1,13 @@
 /**
  * Home page interactions.
  */
-import { projects, findProject, pic } from "../data/projects.js";
+import { projects, pic } from "../data/projects.js";
 import { experience, testimonials } from "../data/site.js";
-import { splitLines } from "../modules/reveal.js";
 
 const { gsap, ScrollTrigger } = window;
 const mm = gsap.matchMedia();
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-/* Hero showcase: images close to the 16:10 frame, so none are stretched */
-const SHOWCASE = [["capital-placement", "cover"], ["vel", "cover"], ["ree-ai", "cover"], ["column", "cover"], ["arcadia", "01"]];
-const HERO_SIZES = "(min-width: 1024px) 58vw, 100vw";
 
 const SERVICES = [
   { title: "Brand design", text: "Research-led identities, logos and complete brand guidelines that hold together on every touchpoint.", img: pic("lawazem", "cover"), sizes: "(min-width: 1024px) 760px, 180vw" },
@@ -23,60 +18,66 @@ const SERVICES = [
   { title: "Custom functionality", text: "WordPress plugins for lead capture, booking forms, chatbots and AI-assisted search, plus care after launch.", img: pic("ree-ai", "cover") },
 ];
 
-/* ---------- Hero: a framed screen that cycles through projects ---------- */
-function heroShowcase() {
-  const wrap = document.querySelector("[data-hero-slides]");
-  const items = SHOWCASE.map(([slug, name]) => ({ p: findProject(slug), img: pic(slug, name) }));
-  wrap.innerHTML = items
-    .map(({ p, img }, i) => `
-      <figure class="hero__slide${i === 0 ? " is-active" : ""}" data-caption="${p.title} — ${p.discipline}" data-href="project.html?p=${p.slug}">
-        <img src="${img.src}" srcset="${img.srcset}" sizes="${HERO_SIZES}" alt="${p.title}: ${p.summary}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} />
-      </figure>`)
-    .join("");
-  document.querySelector("[data-hero-total]").textContent = String(items.length).padStart(2, "0");
-
-  const slides = [...wrap.querySelectorAll(".hero__slide")];
-  const caption = document.querySelector("[data-hero-caption]");
-  const num = document.querySelector("[data-hero-num]");
-  const bar = document.querySelector("[data-hero-bar]");
-  const HOLD = 5.5;
-  let index = 0, timer, playing = false, allowed = false;
-
-  const setCaption = (i) => {
-    gsap.to(caption, {
-      yPercent: -100, opacity: 0, duration: 0.4, ease: "power2.in",
-      onComplete: () => {
-        caption.textContent = slides[i].dataset.caption;
-        caption.href = slides[i].dataset.href;
-        num.textContent = String(i + 1).padStart(2, "0");
-        gsap.fromTo(caption, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
-      },
-    });
+/* ---------- Hero: name band, portrait on the eclipse, rotating line ---------- */
+function heroRotator() {
+  const words = [...document.querySelectorAll("[data-rotator] span")];
+  let i = 0, timer;
+  const sync = () => words.forEach((w, n) => w.setAttribute("aria-hidden", String(n !== i)));
+  sync();
+  const step = () => {
+    const out = words[i];
+    i = (i + 1) % words.length;
+    const inn = words[i];
+    gsap.timeline()
+      .to(out, { yPercent: -110, opacity: 0, duration: 0.55, ease: "power3.in", onComplete: () => out.classList.remove("is-active") })
+      .add(() => { inn.classList.add("is-active"); sync(); })
+      .fromTo(inn, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: "expo.out" });
+    timer = setTimeout(step, 2400);
   };
-  const next = () => {
-    const current = slides[index];
-    index = (index + 1) % slides.length;
-    const incoming = slides[index];
-    incoming.classList.add("is-next");
-    setCaption(index);
-    gsap.timeline({ onComplete: () => { current.classList.remove("is-active"); incoming.classList.replace("is-next", "is-active"); gsap.set(incoming, { clearProps: "--open" }); } })
-      .fromTo(incoming, { "--open": "0%" }, { "--open": "100%", duration: 1.6, ease: "expo.inOut" })
-      .fromTo(incoming.querySelector("img"), { scale: 1.08 }, { scale: 1, duration: 2.4, ease: "expo.out" }, 0);
-    run();
-  };
-  const run = () => {
-    clearTimeout(timer);
-    gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: HOLD, ease: "none" });
-    timer = setTimeout(next, HOLD * 1000);
-  };
-  const play = () => { if (allowed && !playing && !reduced) { playing = true; run(); } };
-  const pause = () => { playing = false; clearTimeout(timer); gsap.killTweensOf(bar); };
-  ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? play() : pause()) });
-  document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
+  return { start() { if (!reduced) timer = setTimeout(step, 2000); }, stop() { clearTimeout(timer); } };
+}
 
-  caption.textContent = slides[0].dataset.caption;
-  caption.href = slides[0].dataset.href;
-  return { start() { allowed = true; play(); } };
+function heroName() {
+  const band = document.querySelector("[data-name-marquee]");
+  const row = band.querySelector(".hero__name-row");
+  band.append(row.cloneNode(true));
+  const rows = band.querySelectorAll(".hero__name-row");
+  const tween = gsap.fromTo(rows, { xPercent: 0 }, { xPercent: -100, duration: 34, ease: "none", repeat: -1, paused: true });
+  // Scroll speeds the band up, in the direction you scroll
+  ScrollTrigger.create({
+    trigger: ".hero", start: "top top", end: "bottom top",
+    onUpdate: (self) => {
+      const v = gsap.utils.clamp(-5, 5, self.getVelocity() / 250);
+      gsap.to(tween, { timeScale: v === 0 ? 1 : v > 0 ? 1 + v : v - 1, duration: 0.3, overwrite: true });
+      gsap.to(tween, { timeScale: 1, duration: 1.4, delay: 0.3 });
+    },
+  });
+  return tween;
+}
+
+/** The portrait, disc and ring lean toward the cursor; the ring orbits the disc. */
+function heroParallax() {
+  if (!fine || reduced) return;
+  const me = document.querySelector("[data-me]");
+  const disc = document.querySelector("[data-disc]");
+  const ring = document.querySelector("[data-ring]");
+  const name = document.querySelector("[data-name-marquee]");
+  const to = (el, prop, d = 0.9) => gsap.quickTo(el, prop, { duration: d, ease: "power3" });
+  const meX = to(me, "x"), meY = to(me, "y"), discX = to(disc, "x"), discY = to(disc, "y");
+  const ringX = to(ring, "x", 1.2), ringY = to(ring, "y", 1.2), nameY = to(name, "y", 1.4);
+  document.querySelector(".hero").addEventListener("pointermove", (e) => {
+    const nx = e.clientX / window.innerWidth - 0.5;
+    const ny = e.clientY / window.innerHeight - 0.5;
+    meX(nx * 24); meY(ny * 10);
+    discX(nx * -14); discY(ny * -10);
+    ringX(nx * 70); ringY(ny * 40);
+    nameY(ny * -16);
+  });
+}
+
+function heroScroll() {
+  gsap.to("[data-me]", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to("[data-eclipse]", { scale: 0.85, yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 }
 
 /* ---------- Services: horizontal travel on desktop, swipe on mobile ---------- */
@@ -217,29 +218,33 @@ function marquees() {
   });
 }
 
-let hero;
-const HERO_ARCH = "inset(10% 22% 10% 22% round 999px 999px 18px 18px)";
+let rotator, nameBand;
 
 export function setup() {
-  hero = heroShowcase();
+  rotator = heroRotator();
+  nameBand = heroName();
+  heroParallax();
+  heroScroll();
   services();
   workRows();
   process();
   experienceList();
   quotes();
   marquees();
-  splitLines(document.querySelector(".hero__title"));
   gsap.set("[data-hero-meta]", { opacity: 0, y: 24 });
-  gsap.set("[data-hero-media]", { clipPath: HERO_ARCH });
-  gsap.set(".hero__slide.is-active img", { scale: 1.3 });
+  gsap.set("[data-me]", { yPercent: 105 });
+  gsap.set("[data-disc]", { scale: 0 });
+  gsap.set("[data-ring]", { scale: 0.4, opacity: 0, rotation: -90 });
+  gsap.set("[data-name-marquee]", { yPercent: 40, opacity: 0 });
 }
 
 export function intro() {
-  const lines = document.querySelectorAll(".hero__title .split-line > span");
   gsap.timeline({ defaults: { ease: "expo.out" } })
-    .fromTo("[data-hero-media]", { clipPath: HERO_ARCH }, { clipPath: "inset(0% 0% 0% 0% round 18px 18px 18px 18px)", duration: 1.8, ease: "expo.inOut", delay: 0.25 })
-    .to(".hero__slide.is-active img", { scale: 1, duration: 2.2, ease: "expo.inOut" }, 0.25)
-    .to(lines, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.9)
-    .to("[data-hero-meta]", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.2)
-    .add(() => hero.start(), 2);
+    .to("[data-disc]", { scale: 1, duration: 1.6, ease: "expo.inOut" }, 0.1)
+    .to("[data-ring]", { scale: 1, opacity: 1, rotation: 0, duration: 1.8 }, 0.5)
+    .to("[data-name-marquee]", { yPercent: 0, opacity: 1, duration: 1.6 }, 0.4)
+    .add(() => nameBand.play(), 0.4)
+    .to("[data-me]", { yPercent: 0, duration: 1.6, ease: "back.out(1.15)" }, 0.75)
+    .to("[data-hero-meta]", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.0)
+    .add(() => rotator.start(), 1.6);
 }

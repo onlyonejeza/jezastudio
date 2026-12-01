@@ -64,7 +64,7 @@ function menuHTML() {
     .map(
       (item, i) => `
       <li>
-        <a class="menu__link${item.page === page ? " is-current" : ""}" href="${item.href}" data-preview="${item.image}">
+        <a class="menu__link${item.page === page ? " is-current" : ""}" href="${item.href}" data-index="${i}" data-blurb="${item.blurb}">
           <span class="menu__num">0${i + 1}</span>
           <span class="menu__text"><span>${item.label}</span></span>
         </a>
@@ -79,8 +79,9 @@ function menuHTML() {
     <div class="menu__slats" aria-hidden="true">${slats(count, "menu__slat")}</div>
     <div class="menu__inner shell">
       <ul class="menu__list">${items}</ul>
-      <figure class="menu__preview frame" aria-hidden="true">
-        <img src="${nav[0].image}" alt="" data-menu-img />
+      <figure class="menu__eclipse" aria-hidden="true">
+        ${markSVG("mark menu__mark")}
+        <figcaption class="menu__blurb" data-menu-blurb>${nav.find((n) => n.page === page)?.blurb || nav[0].blurb}</figcaption>
       </figure>
       <div class="menu__meta">
         <div>
@@ -164,8 +165,9 @@ function initMenu(lenis) {
   const slatEls = menu.querySelectorAll(".menu__slat");
   const links = menu.querySelectorAll(".menu__text > span");
   const nums = menu.querySelectorAll(".menu__num");
-  const meta = menu.querySelectorAll(".menu__meta > div, .menu__preview");
-  const img = menu.querySelector("[data-menu-img]");
+  const meta = menu.querySelectorAll(".menu__meta > div, .menu__eclipse");
+  const mark = menu.querySelector(".menu__mark");
+  const blurb = menu.querySelector("[data-menu-blurb]");
   const { gsap } = window;
   let open = false;
 
@@ -195,16 +197,24 @@ function initMenu(lenis) {
   toggles.forEach((t) => t.addEventListener("click", () => setOpen(!open)));
   document.addEventListener("keydown", (e) => e.key === "Escape" && open && setOpen(false));
 
+  // Each link moves the ring to a new eclipse phase: Home is open, Contact is a total eclipse
+  const PHASES = [0, -36, -72, -107];
+  const ringParts = mark.querySelectorAll(".mark__ring, .mark__gap");
+  const setPhase = (link) => {
+    const i = Number(link.dataset.index) || 0;
+    gsap.to(ringParts, { x: PHASES[i] ?? 0, duration: 0.9, ease: "expo.out", overwrite: true });
+    if (blurb.textContent === link.dataset.blurb) return;
+    gsap.timeline()
+      .to(blurb, { yPercent: -60, opacity: 0, duration: 0.25, ease: "power2.in" })
+      .add(() => (blurb.textContent = link.dataset.blurb))
+      .fromTo(blurb, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out" });
+  };
   menu.querySelectorAll(".menu__link").forEach((link) => {
-    link.addEventListener("mouseenter", () => {
-      const src = link.dataset.preview;
-      if (!src || img.getAttribute("src") === src) return;
-      gsap.fromTo(img, { clipPath: "inset(0 0 100% 0)", scale: 1.15 }, {
-        clipPath: "inset(0 0 0% 0)", scale: 1, duration: 0.9, ease: "expo.out",
-        onStart: () => img.setAttribute("src", src),
-      });
-    });
+    link.addEventListener("mouseenter", () => setPhase(link));
+    link.addEventListener("focus", () => setPhase(link));
   });
+  const current = menu.querySelector(".menu__link.is-current");
+  if (current) gsap.set(ringParts, { x: PHASES[Number(current.dataset.index)] ?? 0 });
 
   return { close: () => open && setOpen(false), isOpen: () => open };
 }
