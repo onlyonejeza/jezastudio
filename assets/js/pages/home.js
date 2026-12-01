@@ -18,66 +18,77 @@ const SERVICES = [
   { title: "Custom functionality", text: "WordPress plugins for lead capture, booking forms, chatbots and AI-assisted search, plus care after launch.", img: pic("ree-ai", "cover") },
 ];
 
-/* ---------- Hero: name band, portrait on the eclipse, rotating line ---------- */
-function heroRotator() {
-  const words = [...document.querySelectorAll("[data-rotator] span")];
-  let i = 0, timer;
-  const sync = () => words.forEach((w, n) => w.setAttribute("aria-hidden", String(n !== i)));
-  sync();
-  const step = () => {
-    const out = words[i];
-    i = (i + 1) % words.length;
-    const inn = words[i];
-    gsap.timeline()
-      .to(out, { yPercent: -110, opacity: 0, duration: 0.55, ease: "power3.in", onComplete: () => out.classList.remove("is-active") })
-      .add(() => { inn.classList.add("is-active"); sync(); })
-      .fromTo(inn, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: "expo.out" });
-    timer = setTimeout(step, 2400);
+/* ---------- Hero: letters gain weight near the cursor ---------- */
+const W_MIN = 250;   // resting weight
+const W_MAX = 800;   // weight right under the cursor
+const RADIUS = 260;  // px of influence around the cursor
+
+function heroType() {
+  const statement = document.querySelector("[data-statement]");
+  // Split every line into letter spans (spaces stay as plain text)
+  statement.querySelectorAll(".hero__in").forEach((line) => {
+    line.innerHTML = [...line.textContent].map((ch) => (ch === " " ? " " : `<span class="ch">${ch}</span>`)).join("");
+  });
+  const letters = [...statement.querySelectorAll(".ch")];
+  const sans = letters.map((el) => !el.closest(".hero__l--serif"));
+  const level = letters.map(() => 0);   // current 0..1 per letter
+  const target = letters.map(() => 0);  // where each letter is heading
+  let running = false, pointer = null, waveStart = 0, visible = true;
+
+  const paint = () => {
+    letters.forEach((el, i) => {
+      level[i] += (target[i] - level[i]) * 0.14;
+      const t = level[i];
+      if (sans[i]) el.style.fontVariationSettings = `"wght" ${Math.round(W_MIN + (W_MAX - W_MIN) * t)}`;
+      else el.style.transform = `translateY(${(-0.06 * t).toFixed(3)}em) scale(${(1 + 0.08 * t).toFixed(3)})`;
+      el.style.color = t > 0.02 ? `color-mix(in srgb, var(--sand) ${Math.round(t * 100)}%, var(--paper))` : "";
+    });
   };
-  return { start() { if (!reduced) timer = setTimeout(step, 2000); }, stop() { clearTimeout(timer); } };
-}
 
-function heroName() {
-  const band = document.querySelector("[data-name-marquee]");
-  const row = band.querySelector(".hero__name-row");
-  band.append(row.cloneNode(true));
-  const rows = band.querySelectorAll(".hero__name-row");
-  const tween = gsap.fromTo(rows, { xPercent: 0 }, { xPercent: -100, duration: 34, ease: "none", repeat: -1, paused: true });
-  // Scroll speeds the band up, in the direction you scroll
-  ScrollTrigger.create({
-    trigger: ".hero", start: "top top", end: "bottom top",
-    onUpdate: (self) => {
-      const v = gsap.utils.clamp(-5, 5, self.getVelocity() / 250);
-      gsap.to(tween, { timeScale: v === 0 ? 1 : v > 0 ? 1 + v : v - 1, duration: 0.3, overwrite: true });
-      gsap.to(tween, { timeScale: 1, duration: 1.4, delay: 0.3 });
-    },
-  });
-  return tween;
-}
+  const fromPointer = () => {
+    letters.forEach((el, i) => {
+      if (!pointer) { target[i] = 0; return; }
+      const r = el.getBoundingClientRect();
+      const d = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
+      target[i] = Math.max(0, 1 - d / RADIUS) ** 1.6;
+    });
+  };
 
-/** The portrait, disc and ring lean toward the cursor; the ring orbits the disc. */
-function heroParallax() {
-  if (!fine || reduced) return;
-  const me = document.querySelector("[data-me]");
-  const disc = document.querySelector("[data-disc]");
-  const ring = document.querySelector("[data-ring]");
-  const name = document.querySelector("[data-name-marquee]");
-  const to = (el, prop, d = 0.9) => gsap.quickTo(el, prop, { duration: d, ease: "power3" });
-  const meX = to(me, "x"), meY = to(me, "y"), discX = to(disc, "x"), discY = to(disc, "y");
-  const ringX = to(ring, "x", 1.2), ringY = to(ring, "y", 1.2), nameY = to(name, "y", 1.4);
-  document.querySelector(".hero").addEventListener("pointermove", (e) => {
-    const nx = e.clientX / window.innerWidth - 0.5;
-    const ny = e.clientY / window.innerHeight - 0.5;
-    meX(nx * 24); meY(ny * 10);
-    discX(nx * -14); discY(ny * -10);
-    ringX(nx * 70); ringY(ny * 40);
-    nameY(ny * -16);
-  });
+  // Touch screens have no cursor: a slow wave of weight runs through the words instead
+  const fromWave = (now) => {
+    const phase = ((now - waveStart) / 2600) % 1.6;
+    letters.forEach((el, i) => {
+      const pos = i / letters.length;
+      const d = Math.abs(pos - (phase - 0.3));
+      target[i] = Math.max(0, 1 - d / 0.12) ** 2;
+    });
+  };
+
+  const loop = (now) => {
+    if (!visible) { running = false; return; }
+    if (fine) fromPointer(); else fromWave(now);
+    paint();
+    const settled = fine && !pointer && level.every((v) => v < 0.005);
+    if (settled) { running = false; letters.forEach((el) => (el.style.color = "")); return; }
+    requestAnimationFrame(loop);
+  };
+  const wake = () => { if (!running && !reduced) { running = true; requestAnimationFrame(loop); } };
+
+  const hero = document.querySelector(".hero");
+  if (fine) {
+    hero.addEventListener("pointermove", (e) => { pointer = { x: e.clientX, y: e.clientY }; wake(); });
+    hero.addEventListener("pointerleave", () => { pointer = null; wake(); });
+  }
+  ScrollTrigger.create({ trigger: hero, start: "top bottom", end: "bottom top", onToggle: (self) => { visible = self.isActive; if (visible && !fine) wake(); } });
+
+  return { startWave() { if (!fine) { waveStart = performance.now(); wake(); } } };
 }
 
 function heroScroll() {
-  gsap.to("[data-me]", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to("[data-eclipse]", { scale: 0.85, yPercent: 10, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to("[data-statement]", {
+    yPercent: -12, opacity: 0.25, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+  });
 }
 
 /* ---------- Services: horizontal travel on desktop, swipe on mobile ---------- */
@@ -218,12 +229,10 @@ function marquees() {
   });
 }
 
-let rotator, nameBand;
+let type;
 
 export function setup() {
-  rotator = heroRotator();
-  nameBand = heroName();
-  heroParallax();
+  type = heroType();
   heroScroll();
   services();
   workRows();
@@ -232,19 +241,12 @@ export function setup() {
   quotes();
   marquees();
   gsap.set("[data-hero-meta]", { opacity: 0, y: 24 });
-  gsap.set("[data-me]", { yPercent: 105 });
-  gsap.set("[data-disc]", { scale: 0 });
-  gsap.set("[data-ring]", { scale: 0.4, opacity: 0, rotation: -90 });
-  gsap.set("[data-name-marquee]", { yPercent: 40, opacity: 0 });
+  gsap.set(".hero__in", { yPercent: 115 });
 }
 
 export function intro() {
   gsap.timeline({ defaults: { ease: "expo.out" } })
-    .to("[data-disc]", { scale: 1, duration: 1.6, ease: "expo.inOut" }, 0.1)
-    .to("[data-ring]", { scale: 1, opacity: 1, rotation: 0, duration: 1.8 }, 0.5)
-    .to("[data-name-marquee]", { yPercent: 0, opacity: 1, duration: 1.6 }, 0.4)
-    .add(() => nameBand.play(), 0.4)
-    .to("[data-me]", { yPercent: 0, duration: 1.6, ease: "back.out(1.15)" }, 0.75)
-    .to("[data-hero-meta]", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.0)
-    .add(() => rotator.start(), 1.6);
+    .to(".hero__in", { yPercent: 0, duration: 1.5, stagger: 0.1 }, 0.1)
+    .to("[data-hero-meta]", { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.7)
+    .add(() => type.startWave(), 1.4);
 }

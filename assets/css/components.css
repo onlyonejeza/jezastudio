@@ -165,26 +165,28 @@ button:hover .grooves i:nth-child(3) { transform: translateY(3px); }
 .muted-light { color: rgba(245, 243, 236, 0.5); margin-bottom: 0.4rem; }
 
 @media (min-width: 1024px) {
+  /* Links fill the left half; the logo, caption and contact details share the right half */
   .menu__inner {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr auto;
-    padding-top: 7vh;
+    padding-top: 6vh;
     padding-bottom: 5vh;
-    column-gap: 5vw;
+    column-gap: 4vw;
   }
+  .menu__list { grid-row: 1 / span 2; align-self: center; }
+  .menu__link { font-size: min(12.5vw, 19.5vh); line-height: 0.96; }
+  .menu__meta { grid-column: 2; grid-row: 2; }
   .menu__eclipse {
     display: grid; gap: 2.5rem; justify-items: center;
-    grid-column: 2; grid-row: 1 / span 2;
+    grid-column: 2; grid-row: 1;
     align-self: center;
     color: var(--paper);
   }
-  .menu__mark { width: min(34vw, 520px); }
-  .menu__mark .mark__disc circle { fill: var(--accent); }
-  .menu__mark .mark__ring { stroke: var(--sand); }
+  .menu__mark { width: min(26vw, 420px); }
   .menu__blurb {
     font-family: var(--font-serif); font-style: italic;
     font-size: clamp(1.5rem, 1rem + 1.4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1;
-    color: var(--sand); text-align: center; min-height: 1.2em;
+    color: rgba(244, 242, 238, 0.7); text-align: center; min-height: 1.2em;
   }
   .menu__meta { grid-template-columns: repeat(3, auto); justify-content: start; gap: 3.5rem; }
 }
