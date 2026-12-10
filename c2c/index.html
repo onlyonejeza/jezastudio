@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rates for Content to Commas — Jeza Ojeriakhi</title>
+  <meta name="description" content="Jeza Ojeriakhi's rates for a carousel, a slide deck and a merch design for Content to Commas." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#141218" />
+  <meta property="og:title" content="Rates for Content to Commas — Jeza Ojeriakhi" />
+  <meta property="og:description" content="Carousel $300 · Slide deck $1,000 · Merch design $450. What's included in each." />
+  <link rel="icon" href="../assets/img/ui/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@100..900&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark-900: #141218;
+      --dark-800: #1e1b24;
+      --paper: #f4f2ee;
+      --bone: #ebe7e0;
+      --sand: #c9bdf2;
+      --accent: #6240ab;
+      --accent-soft: #e5defa;
+      --ink: #17151b;
+      --ink-soft: #55505e;
+      --line: rgba(23, 21, 27, 0.14);
+      --line-light: rgba(244, 242, 238, 0.18);
+      --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Instrument Serif", "Times New Roman", serif;
+      --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+      --radius-lg: 18px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      line-height: 1.55;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    ::selection { background: var(--accent); color: var(--paper); }
+    :focus-visible { outline: 1.5px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+    .shell { padding-inline: var(--gutter); max-width: 1320px; margin-inline: auto; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6em;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 0.5em; height: 0.5em; border-radius: 50%; background: currentColor; opacity: 0.85; }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--dark-900); color: var(--paper); padding-block: clamp(1.25rem, 1rem + 1vw, 2rem) clamp(3.5rem, 2.5rem + 5vw, 7rem); position: relative; overflow: hidden; }
+    .hero__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.875rem; color: rgba(244, 242, 238, 0.66); }
+    .brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--paper); font-weight: 500; }
+    .brand svg { width: 44px; height: auto; }
+    .hero__body { margin-top: clamp(4rem, 2.5rem + 8vw, 9rem); }
+    .hero h1 {
+      font-size: clamp(3rem, 1.4rem + 7vw, 8.5rem);
+      line-height: 0.9; letter-spacing: -0.055em;
+      max-width: 11ch;
+    }
+    .hero h1 em { color: var(--sand); }
+    .hero__lead { margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem); line-height: 1.45; color: rgba(244, 242, 238, 0.78); }
+    .hero__eclipse { position: absolute; right: calc(var(--gutter) * -1); bottom: -18%; width: min(46vw, 520px); opacity: 0.08; pointer-events: none; }
+    .hero__eclipse circle { fill: var(--paper); }
+    .hero__eclipse circle:last-child { fill: none; stroke: var(--paper); }
+
+    /* ---------- Price summary strip ---------- */
+    .summary ul { border-bottom: 1px solid var(--line); }
+    .summary ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .summary li { padding: 1.4rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .summary li + li { padding-left: var(--gutter); border-left: 1px solid var(--line); }
+    .summary span { font-size: 0.875rem; color: var(--ink-soft); }
+    .summary strong { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.75rem); letter-spacing: -0.04em; line-height: 1; }
+
+    /* ---------- Rate cards ---------- */
+    .rates { padding-block: clamp(4rem, 3rem + 5vw, 8rem); }
+    .rates__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+    .rates__head h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1; letter-spacing: -0.045em; margin-top: 1rem; }
+    .rates__head h2 em { color: var(--accent); }
+    .rates__head p { max-width: 24rem; color: var(--ink-soft); }
+
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem); }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+      display: flex; flex-direction: column;
+      transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(20, 18, 24, 0.35); }
+    .card--feature { background: var(--dark-900); color: var(--paper); border-color: var(--dark-900); }
+    .card__top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.875rem; color: var(--ink-soft); }
+    .card--feature .card__top { color: rgba(244, 242, 238, 0.66); }
+    .card__num { font-family: var(--font-display); font-weight: 500; }
+    .card h3 { margin-top: 2.5rem; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem); line-height: 1; letter-spacing: -0.04em; }
+    .card__scope { margin-top: 0.4rem; color: var(--ink-soft); font-size: 0.9375rem; }
+    .card--feature .card__scope { color: rgba(244, 242, 238, 0.66); }
+    .price { margin-top: 1.75rem; display: flex; align-items: baseline; gap: 0.4rem; }
+    .price strong {
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(3.25rem, 2.6rem + 2.4vw, 4.75rem); line-height: 0.9; letter-spacing: -0.06em;
+    }
+    .price span { font-size: 0.875rem; color: var(--ink-soft); }
+    .card--feature .price span { color: rgba(244, 242, 238, 0.66); }
+    .card ul { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: grid; gap: 0.7rem; font-size: 0.9375rem; line-height: 1.45; }
+    .card--feature ul { border-color: var(--line-light); }
+    .card li, .card__extra p, .terms dd, .card__scope { text-wrap: pretty; }
+    .card li { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.55rem; }
+    .card li::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); margin-top: 0.5em; }
+    .card--feature li::before { background: var(--sand); }
+    .card__extra {
+      margin-top: auto; padding-top: 1.75rem;
+    }
+    .card__extra p {
+      background: var(--accent-soft); color: var(--ink); border-radius: 12px;
+      padding: 0.9rem 1rem; font-size: 0.875rem; line-height: 1.45;
+    }
+    .card--feature .card__extra p { background: rgba(201, 189, 242, 0.14); color: var(--paper); }
+    .card__extra strong { font-weight: 600; }
+
+    /* ---------- Terms ---------- */
+    .terms { background: var(--bone); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); }
+    .terms__grid { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gutter); }
+    .terms h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1.05; letter-spacing: -0.04em; margin-top: 1rem; }
+    .terms dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gutter); }
+    .terms dl div { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+    .terms dt { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; letter-spacing: -0.02em; }
+    .terms dd { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+    /* ---------- Footer ---------- */
+    .foot { background: var(--dark-900); color: var(--paper); padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) 2rem; }
+    .foot__main { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .foot h2 { font-size: clamp(2rem, 1.3rem + 3vw, 4.25rem); line-height: 0.95; letter-spacing: -0.05em; max-width: 14ch; }
+    .foot h2 em { color: var(--sand); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1rem 1.5rem; border-radius: 999px;
+      background: var(--paper); color: var(--dark-900); font-weight: 500;
+      transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out);
+    }
+    .btn:hover { background: var(--accent); color: var(--paper); }
+    .btn svg { width: 1.1rem; height: 1.1rem; transition: transform 0.6s var(--ease-out); }
+    .btn svg path { fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .btn:hover svg { transform: rotate(45deg); }
+    .foot__base { margin-top: clamp(3rem, 2rem + 4vw, 5rem); padding-top: 1.25rem; border-top: 1px solid var(--line-light); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.875rem; color: rgba(244, 242, 238, 0.66); }
+    .foot__base a { text-decoration: underline; text-underline-offset: 3px; }
+    .foot__base a:hover { color: var(--paper); }
+
+    /* ---------- Film grain, as on the portfolio ---------- */
+    .grain {
+      pointer-events: none; position: fixed; inset: -50%; z-index: 90; opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 1.2s steps(6) infinite;
+    }
+    @keyframes grain {
+      0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+      60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+    }
+
+    /* ---------- Entrance ---------- */
+    .rise { animation: rise 1.1s var(--ease-out) both; }
+    .rise:nth-child(2) { animation-delay: 0.08s; }
+    .rise:nth-child(3) { animation-delay: 0.16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: 1fr; }
+      .terms__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .summary ul { grid-template-columns: 1fr; }
+      .summary li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .summary li { flex-direction: row; justify-content: space-between; align-items: baseline; padding: 1rem 0; }
+      .terms dl { grid-template-columns: 1fr; }
+      .hero__top .hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .grain { display: none; }
+    }
+    @media print {
+      .grain { display: none; }
+      .card:hover { transform: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__top shell">
+      <a class="brand" href="../" aria-label="Jeza Studio portfolio">
+        <svg viewBox="0 0 290 180" aria-hidden="true"><defs><mask id="m"><rect width="290" height="180" fill="#fff"/><circle cx="197" cy="90" r="92" fill="none" stroke="#000" stroke-width="11"/></mask></defs><circle cx="90" cy="90" r="88" fill="#f4f2ee" mask="url(#m)"/><circle cx="197" cy="90" r="80" fill="none" stroke="#f4f2ee" stroke-width="13"/></svg>
+        Jeza Ojeriakhi
+      </a>
+      <span><span class="hide-sm">Freelance Graphic Designer · </span>December 2026</span>
+    </div>
+
+    <div class="hero__body shell">
+      <p class="eyebrow">Rates for Content to Commas</p>
+      <h1 style="margin-top:1.25rem">Three prices, <em>no surprises.</em></h1>
+      <p class="hero__lead">Fixed prices for the three things on your list, in US dollars. You bring the ideas and the words. I make them land, on time and ready to post.</p>
+    </div>
+
+    <svg class="hero__eclipse" viewBox="0 0 290 180" aria-hidden="true"><circle cx="90" cy="90" r="88"/><circle cx="197" cy="90" r="80" stroke-width="13"/></svg>
+  </header>
+
+  <section class="summary shell" aria-label="Prices at a glance">
+    <ul>
+      <li><span>Carousel, 8 to 10 slides</span><strong>$300</strong></li>
+      <li><span>Slide deck, about 15 slides</span><strong>$1,000</strong></li>
+      <li><span>Merch design</span><strong>$450</strong></li>
+    </ul>
+  </section>
+
+  <main class="rates shell" aria-labelledby="rates-title">
+    <div class="rates__head">
+      <div>
+        <p class="eyebrow">What each price covers</p>
+        <h2 id="rates-title">Everything in, <em>nothing extra.</em></h2>
+      </div>
+      <p>Two rounds of changes are included in every price. Every file is yours to keep and edit.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card card--feature rise" aria-labelledby="c1">
+        <div class="card__top"><span class="card__num">01</span><span>Instagram &amp; LinkedIn</span></div>
+        <h3 id="c1">Carousel</h3>
+        <p class="card__scope">8 to 10 slides, from your newsletter or YouTube</p>
+        <div class="price"><strong>$300</strong><span>per carousel</span></div>
+        <ul>
+          <li>Built from your copy, with the key line on each slide made easy to screenshot</li>
+          <li>A diagram or custom visual wherever one says it faster than text</li>
+          <li>Instagram 4:5 images and a LinkedIn PDF</li>
+          <li>Ready within 48 hours of getting the copy</li>
+          <li>Editable source file in Figma or Canva</li>
+        </ul>
+        <div class="card__extra"><p><strong>4 a month: $1,000.</strong> That's $250 each, invoiced monthly, with a slot held for you every week.</p></div>
+      </article>
+
+      <article class="card rise" aria-labelledby="c2">
+        <div class="card__top"><span class="card__num">02</span><span>Talks, workshops, partners</span></div>
+        <h3 id="c2">Slide deck</h3>
+        <p class="card__scope">About 15 slides</p>
+        <div class="price"><strong>$1,000</strong><span>per deck</span></div>
+        <ul>
+          <li>A flow check on your outline, so each slide makes one point</li>
+          <li>Charts and diagrams drawn to match your brand</li>
+          <li>A master template you keep: title, section, content, data and quote layouts</li>
+          <li>Keynote, Google Slides or PowerPoint, plus a PDF</li>
+          <li>Ready in 4 working days</li>
+        </ul>
+        <div class="card__extra"><p><strong>Next decks on the same template: $700.</strong> The layouts already exist, so you only pay for the new slides.</p></div>
+      </article>
+
+      <article class="card rise" aria-labelledby="c3">
+        <div class="card__top"><span class="card__num">03</span><span>Content to Commas</span></div>
+        <h3 id="c3">Merch design</h3>
+        <p class="card__scope">One design: a tee, hoodie, cap or tote</p>
+        <div class="price"><strong>$450</strong><span>per design</span></div>
+        <ul>
+          <li>3 first directions, then one taken all the way</li>
+          <li>Print-ready vector files set up for your printer: screen print, DTG or embroidery</li>
+          <li>Pantone colours and placement sizes in a one-page spec</li>
+          <li>Photo-real mockups for the launch post</li>
+          <li>Ready in 5 working days</li>
+        </ul>
+        <div class="card__extra"><p><strong>Each extra colourway or placement: $100.</strong> For example, a back print or a sleeve hit on the same piece.</p></div>
+      </article>
+    </div>
+  </main>
+
+  <section class="terms" aria-labelledby="terms-title">
+    <div class="terms__grid shell">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="terms-title">The small print, <em>kept short.</em></h2>
+      </div>
+      <dl>
+        <div><dt>Currency</dt><dd>All prices in US dollars.</dd></div>
+        <div><dt>Changes</dt><dd>Two rounds included. Further rounds at $60 an hour, agreed with you first.</dd></div>
+        <div><dt>Rush jobs</dt><dd>Faster than the times above: +30%, when my week allows.</dd></div>
+        <div><dt>Payment</dt><dd>Carousels invoiced monthly. Decks and merch: half to start, half on delivery.</dd></div>
+        <div><dt>Files</dt><dd>You own everything: final files and source files.</dd></div>
+        <div><dt>Hours</dt><dd>I work US hours, as I have for past clients, so you get answers in your working day.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="shell">
+      <div class="foot__main">
+        <h2>See the work behind <em>the prices.</em></h2>
+        <a class="btn" href="../work.html">View my portfolio
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+        </a>
+      </div>
+      <div class="foot__base">
+        <span>Jeza Ojeriakhi · Creative designer &amp; web developer</span>
+        <span>Prices valid until 31 March 2027</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
