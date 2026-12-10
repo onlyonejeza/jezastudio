@@ -131,6 +131,11 @@
     .card--feature .card__extra p { background: rgba(201, 189, 242, 0.14); color: var(--paper); }
     .card__extra strong { font-weight: 600; }
 
+    .illo { margin-top: clamp(0.75rem, 0.5rem + 1vw, 1.25rem); background: var(--accent); color: var(--paper); border-radius: var(--radius-lg); padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); align-items: center; }
+    .illo h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem); line-height: 1; letter-spacing: -0.04em; }
+    .illo h3 em { color: var(--sand); }
+    .illo p { color: rgba(244, 242, 238, 0.85); max-width: 46rem; text-wrap: pretty; }
+    @media (max-width: 760px) { .illo { grid-template-columns: 1fr; } }
     /* ---------- Terms ---------- */
     .terms { background: var(--bone); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); }
     .terms__grid { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gutter); }
@@ -281,6 +286,11 @@
         <div class="card__extra"><p><strong>Each extra colourway or placement: $75.</strong> For example, a back print or a sleeve hit on the same piece.</p></div>
       </article>
     </div>
+
+    <aside class="illo" aria-labelledby="illo-title">
+      <h3 id="illo-title">Custom <em>illustration.</em></h3>
+      <p>I'm also an illustrator, so any carousel, deck or merch design can carry original drawings made for Content to Commas instead of stock graphics. Quoted per piece, agreed with you before I start.</p>
+    </aside>
   </main>
 
   <section class="terms" aria-labelledby="terms-title">
